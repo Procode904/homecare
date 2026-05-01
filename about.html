@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>من نحن | هوم كير</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #07142f;
+      --navy-2: #101f46;
+      --sky: #25b9e8;
+      --sky-dark: #1599c5;
+      --sky-soft: #eaf8fd;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --dark-gray: #374151;
+      --light-gray: #f5f7fb;
+      --border: #e5e7eb;
+      --shadow: 0 18px 45px rgba(7, 20, 47, 0.13);
+      --soft-shadow: 0 10px 28px rgba(7, 20, 47, 0.07);
+      --radius: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: 0.3s ease;
+    }
+
+    .navbar {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: var(--white);
+      padding: 6px;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .brand h1 {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand span {
+      font-size: 13px;
+      color: var(--sky);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 9px 14px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: var(--navy);
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--sky);
+    }
+
+    .page-hero {
+      position: relative;
+      padding: 86px 0 76px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(37, 185, 232, 0.17), transparent 30%),
+        radial-gradient(circle at 88% 86%, rgba(7, 20, 47, 0.08), transparent 26%),
+        linear-gradient(135deg, #ffffff 0%, #f7fcfe 48%, #edf8fc 100%);
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: rgba(37, 185, 232, 0.11);
+      border-radius: 50%;
+      left: -165px;
+      bottom: -190px;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 28px solid rgba(7, 20, 47, 0.04);
+      border-radius: 50%;
+      right: -80px;
+      top: 70px;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 760px;
+      margin: auto;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 7px 16px;
+      margin-bottom: 16px;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      border: 1px solid rgba(37, 185, 232, 0.28);
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .page-hero h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .page-hero h2 span {
+      color: var(--sky);
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 18px;
+    }
+
+    .about-section {
+      padding: 88px 0;
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      line-height: 1.35;
+      margin-bottom: 18px;
+    }
+
+    .about-text h3 span {
+      color: var(--sky);
+    }
+
+    .about-text p {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 18px;
+    }
+
+    .about-points {
+      display: grid;
+      gap: 14px;
+      margin-top: 26px;
+    }
+
+    .about-point {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--light-gray);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: 18px;
+    }
+
+    .about-point span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      background: var(--sky);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .about-point p {
+      margin: 0;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .about-card {
+      background:
+        linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: var(--white);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      background: rgba(37, 185, 232, 0.14);
+      border-radius: 50%;
+      left: -65px;
+      top: -65px;
+    }
+
+    .about-card img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      margin: 0 auto 22px;
+      background: var(--white);
+      padding: 12px;
+      border-radius: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 27px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .about-card p {
+      position: relative;
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.76);
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .mission-section {
+      padding: 88px 0;
+      background:
+        linear-gradient(180deg, #f5f7fb 0%, #f9fbfd 100%);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      font-size: 17px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .mission-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--soft-shadow);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mission-card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      top: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+    }
+
+    .mission-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(37, 185, 232, 0.35);
+    }
+
+    .mission-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      background: var(--sky-soft);
+      border-radius: 19px;
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .mission-card h3 {
+      font-size: 21px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .mission-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .team-section {
+      padding: 88px 0;
+      background: var(--white);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+
+    .student-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 16px;
+      box-shadow: var(--soft-shadow);
+      text-align: center;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .student-card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      top: 0;
+      right: 0;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+    }
+
+    .student-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+    }
+
+    .student-avatar {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      font-size: 25px;
+      font-weight: 900;
+      border: 1px solid rgba(37, 185, 232, 0.25);
+    }
+
+    .student-card h3 {
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 6px;
+      color: var(--navy);
+    }
+
+    .student-card p {
+      color: var(--gray);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cta-section {
+      padding: 82px 0;
+      background: var(--white);
+    }
+
+    .cta-box {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(7, 20, 47, 0.96), rgba(16, 35, 77, 0.97)),
+        radial-gradient(circle at top left, rgba(37, 185, 232, 0.38), transparent 32%);
+      color: var(--white);
+      padding: 58px 26px;
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 24px solid rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      left: -70px;
+      bottom: -70px;
+    }
+
+    .cta-box h2 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-light:hover {
+      background: var(--sky);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: var(--navy);
+      color: var(--white);
+      padding-top: 44px;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 30px;
+    }
+
+    .footer-info h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+
+    .footer-info p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 800;
+      transition: 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky);
+    }
+
+    .school-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 12px;
+      background: #050e22;
+      text-align: center;
+    }
+
+    .school-footer img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .school-footer span {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1050px) {
+      .team-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 950px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-text {
+        text-align: center;
+      }
+
+      .about-point {
+        text-align: right;
+      }
+
+      .mission-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 88px;
+        right: 4%;
+        left: 4%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand h1 {
+        font-size: 21px;
+      }
+
+      .brand-logo {
+        width: 54px;
+        height: 54px;
+      }
+
+      .school-footer {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="main-header">
+    <nav class="navbar container">
+      <a href="index.html" class="brand">
+        <img src="websitelogo.jpg" alt="Home Care Logo" class="brand-logo">
+        <div>
+          <h1>هوم كير</h1>
+          <span>Home Care</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html" class="active">من نحن</a></li>
+        <li><a href="services.html">الخدمات</a></li>
+        <li><a href="request.html">طلب خدمة</a></li>
+        <li><a href="quality.html">الجودة</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <p class="section-badge">من نحن</p>
+        <h2>
+          نسهّل الوصول إلى
+          <span>خدمات الصيانة المنزلية</span>
+        </h2>
+        <p>
+          هوم كير منصة تهدف إلى توفير تجربة سهلة ومنظمة لطلب خدمات صيانة المنازل داخل مدينة الرياض،
+          مع التركيز على الجودة والثقة وسهولة الاستخدام.
+        </p>
+      </div>
+    </section>
+
+    <section class="about-section">
+      <div class="container about-grid">
+
+        <div class="about-text">
+          <p class="section-badge">فكرة المشروع</p>
+          <h3>
+            هوم كير لخدمات الصيانة المنزلية
+            <span>بأسلوب حديث</span>
+          </h3>
+
+          <p>
+            جاءت فكرة هوم كير لتلبية حاجة أصحاب المنازل إلى طريقة سهلة وواضحة لطلب خدمات الصيانة،
+            بدلًا من البحث العشوائي أو الاعتماد على طرق غير منظمة. يركز الموقع على عرض الخدمات
+            بشكل مرتب ومباشر ليساعد المستخدم على تحديد الخدمة المناسبة بسرعة.
+          </p>
+
+          <p>
+            يستهدف المشروع أصحاب المنازل في السعودية، وبشكل خاص داخل مدينة الرياض، كما يهتم بفكرة
+            ربط المستخدم بخدمات صيانة موثوقة تساعده في حل المشكلات المنزلية اليومية بطريقة أفضل.
+          </p>
+
+          <div class="about-points">
+            <div class="about-point">
+              <span>✓</span>
+              <p>تسهيل طلب خدمات الصيانة المنزلية.</p>
+            </div>
+
+            <div class="about-point">
+              <span>✓</span>
+              <p>التركيز على الجودة والموثوقية في الخدمة.</p>
+            </div>
+
+            <div class="about-point">
+              <span>✓</span>
+              <p>تصميم واضح يناسب المستخدمين داخل مدينة الرياض.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card">
+          <img src="websitelogo.jpg" alt="Home Care Logo">
+          <h3>Home Care</h3>
+          <p>
+            يجمع الشعار بين شكل المنزل الخارجي وشبكة الأنابيب الداخلية، ليعبر عن خدمات الصيانة
+            المنزلية بطريقة بسيطة وحديثة.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="mission-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-badge">رؤيتنا وقيمنا</p>
+          <h2>ما الذي يميز هوم كير؟</h2>
+          <p>
+            يعتمد المشروع على فكرة تقديم خدمة صيانة منزلية سهلة، موثوقة، ومنظمة للمستخدم.
+          </p>
+        </div>
+
+        <div class="mission-grid">
+
+          <article class="mission-card">
+            <div class="mission-icon">🎯</div>
+            <h3>هدفنا</h3>
+            <p>
+              توفير وصول أسهل إلى خدمات الصيانة المنزلية وتقليل الوقت والجهد على أصحاب المنازل.
+            </p>
+          </article>
+
+          <article class="mission-card">
+            <div class="mission-icon">🛠️</div>
+            <h3>خدماتنا</h3>
+            <p>
+              تقديم خدمات صيانة تشمل السباكة، الكهرباء، التكييف، والصيانة المنزلية العامة.
+            </p>
+          </article>
+
+          <article class="mission-card">
+            <div class="mission-icon">⭐</div>
+            <h3>جودتنا</h3>
+            <p>
+              الاهتمام بمعايير الخدمة، وتنظيم الطلبات، وتقديم تجربة واضحة ومريحة للمستخدم.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="team-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-badge">فريق المشروع</p>
+          <h2>أسماء الطالبات</h2>
+          <p>
+            تم تنفيذ فكرة المشروع من خلال فريق عمل تعاون في التخطيط، التصميم، المحتوى، والتقارير.
+          </p>
+        </div>
+
+        <div class="team-grid">
+
+          <article class="student-card">
+            <div class="student-avatar">ل</div>
+            <h3>لانا البركة</h3>
+            <p>البحث وضمان الجودة</p>
+          </article>
+
+          <article class="student-card">
+            <div class="student-avatar">د</div>
+            <h3>دنا البركة</h3>
+            <p>مسؤولة المحتوى</p>
+          </article>
+
+          <article class="student-card">
+            <div class="student-avatar">ت</div>
+            <h3>ترف القحطاني</h3>
+            <p>المطورة التقنية</p>
+          </article>
+
+          <article class="student-card">
+            <div class="student-avatar">م</div>
+            <h3>مي السنبل</h3>
+            <p>مصممة الهوية البصرية</p>
+          </article>
+
+          <article class="student-card">
+            <div class="student-avatar">ج</div>
+            <h3>لجين السوادي</h3>
+            <p>مسؤولة التقارير والعرض</p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-box">
+        <h2>خدمات الصيانة المنزلية في مكان واحد</h2>
+        <p>
+          هوم كير يساعد المستخدم على الوصول إلى الخدمة المناسبة بطريقة واضحة وسريعة.
+        </p>
+        <a href="services.html" class="btn btn-light">استعرض الخدمات</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <div class="footer-info">
+        <h3>هوم كير | Home Care</h3>
+        <p>
+          خدمات صيانة منزلية موثوقة داخل مدينة الرياض.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="services.html">الخدمات</a>
+        <a href="request.html">طلب خدمة</a>
+      </div>
+
+    </div>
+
+    <div class="school-footer">
+      <img src="schoollogo.jpg" alt="School Logo">
+      <span>مشروع تخرج - مدارس الأجيال الحديثة بنات</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const header = document.querySelector(".main-header");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+
+      if (navLinks.classList.contains("show")) {
+        menuToggle.textContent = "×";
+      } else {
+        menuToggle.textContent = "☰";
+      }
+    });
+
+    const links = document.querySelectorAll(".nav-links a");
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        header.style.boxShadow = "0 8px 25px rgba(7, 20, 47, 0.08)";
+      } else {
+        header.style.boxShadow = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>

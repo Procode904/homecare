@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>الجودة | هوم كير</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #07142f;
+      --navy-2: #101f46;
+      --sky: #25b9e8;
+      --sky-dark: #1599c5;
+      --sky-soft: #eaf8fd;
+      --white: #ffffff;
+      --gray: #6b7280;
+      --light-gray: #f5f7fb;
+      --border: #e5e7eb;
+      --success: #16a34a;
+      --shadow: 0 18px 45px rgba(7, 20, 47, 0.13);
+      --soft-shadow: 0 10px 28px rgba(7, 20, 47, 0.07);
+      --radius: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Tajawal", sans-serif;
+      background: var(--white);
+      color: var(--navy);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: auto;
+    }
+
+    .main-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: 0.3s ease;
+    }
+
+    .navbar {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 18px;
+      background: var(--white);
+      padding: 6px;
+      box-shadow: var(--soft-shadow);
+    }
+
+    .brand h1 {
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand span {
+      font-size: 13px;
+      color: var(--sky);
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 9px 14px;
+      color: var(--navy);
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 999px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: none;
+      background: var(--navy);
+      color: var(--white);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 24px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .menu-toggle:hover {
+      background: var(--sky);
+    }
+
+    .page-hero {
+      position: relative;
+      padding: 86px 0 76px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 14% 20%, rgba(37, 185, 232, 0.17), transparent 30%),
+        radial-gradient(circle at 88% 86%, rgba(7, 20, 47, 0.08), transparent 26%),
+        linear-gradient(135deg, #ffffff 0%, #f7fcfe 48%, #edf8fc 100%);
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: rgba(37, 185, 232, 0.11);
+      border-radius: 50%;
+      left: -165px;
+      bottom: -190px;
+    }
+
+    .page-hero::after {
+      content: "";
+      position: absolute;
+      width: 230px;
+      height: 230px;
+      border: 28px solid rgba(7, 20, 47, 0.04);
+      border-radius: 50%;
+      right: -80px;
+      top: 70px;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 790px;
+      margin: auto;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 7px 16px;
+      margin-bottom: 16px;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      border: 1px solid rgba(37, 185, 232, 0.28);
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+    }
+
+    .page-hero h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 18px;
+    }
+
+    .page-hero h2 span {
+      color: var(--sky);
+    }
+
+    .page-hero p {
+      color: var(--gray);
+      font-size: 18px;
+    }
+
+    .quality-section {
+      padding: 90px 0;
+      background: var(--white);
+    }
+
+    .quality-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .quality-box {
+      background:
+        linear-gradient(145deg, var(--navy), var(--navy-2));
+      color: var(--white);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quality-box::before {
+      content: "";
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      background: rgba(37, 185, 232, 0.14);
+      border-radius: 50%;
+      left: -65px;
+      top: -65px;
+    }
+
+    .quality-box img,
+    .quality-box h3,
+    .quality-box p,
+    .quality-tags {
+      position: relative;
+      z-index: 1;
+    }
+
+    .quality-box img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      background: var(--white);
+      padding: 12px;
+      border-radius: 30px;
+      margin: 0 auto 24px;
+    }
+
+    .quality-box h3 {
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .quality-box p {
+      color: rgba(255, 255, 255, 0.76);
+      text-align: center;
+      font-size: 16px;
+      margin-bottom: 22px;
+    }
+
+    .quality-tags {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .quality-tags span {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quality-text h3 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+
+    .quality-text h3 span {
+      color: var(--sky);
+    }
+
+    .quality-text > p {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .features-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--light-gray);
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: 18px;
+      box-shadow: 0 8px 22px rgba(7, 20, 47, 0.04);
+    }
+
+    .feature-item span {
+      width: 29px;
+      height: 29px;
+      display: grid;
+      place-items: center;
+      background: var(--sky);
+      color: var(--white);
+      border-radius: 50%;
+      font-weight: 900;
+      flex: 0 0 auto;
+    }
+
+    .feature-item p {
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .standards-section {
+      padding: 88px 0;
+      background:
+        linear-gradient(180deg, #f5f7fb 0%, #f9fbfd 100%);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 44px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .section-heading p {
+      color: var(--gray);
+      font-size: 17px;
+    }
+
+    .standards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .standard-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      box-shadow: var(--soft-shadow);
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+    }
+
+    .standard-card::before {
+      content: "";
+      position: absolute;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+      top: 0;
+      right: 0;
+    }
+
+    .standard-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow);
+      border-color: rgba(37, 185, 232, 0.35);
+    }
+
+    .standard-icon {
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      background: var(--sky-soft);
+      border-radius: 20px;
+      font-size: 29px;
+      margin-bottom: 18px;
+    }
+
+    .standard-card h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .standard-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .evaluation-section {
+      padding: 90px 0;
+      background: var(--white);
+    }
+
+    .evaluation-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .evaluation-text h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.35;
+      margin-bottom: 16px;
+      font-weight: 900;
+    }
+
+    .evaluation-text h2 span {
+      color: var(--sky);
+    }
+
+    .evaluation-text > p {
+      color: var(--gray);
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .rating-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 34px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rating-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 6px;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+    }
+
+    .rating-card h3 {
+      font-size: 27px;
+      font-weight: 900;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .rating-row {
+      margin-bottom: 22px;
+    }
+
+    .rating-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .rating-title span:last-child {
+      color: var(--sky-dark);
+    }
+
+    .bar {
+      width: 100%;
+      height: 12px;
+      background: var(--sky-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+      border-radius: 999px;
+    }
+
+    .process-section {
+      padding: 88px 0;
+      background:
+        linear-gradient(180deg, #f5f7fb 0%, #f9fbfd 100%);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .process-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      box-shadow: var(--soft-shadow);
+      border-radius: 24px;
+      padding: 26px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--navy), var(--sky));
+    }
+
+    .process-number {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      background: var(--sky-soft);
+      color: var(--sky-dark);
+      border-radius: 17px;
+      font-weight: 900;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+
+    .process-card h3 {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    .process-card p {
+      color: var(--gray);
+      font-size: 15px;
+    }
+
+    .cta-section {
+      padding: 82px 0;
+      background: var(--white);
+    }
+
+    .cta-box {
+      text-align: center;
+      background:
+        linear-gradient(135deg, rgba(7, 20, 47, 0.96), rgba(16, 35, 77, 0.97)),
+        radial-gradient(circle at top left, rgba(37, 185, 232, 0.38), transparent 32%);
+      color: var(--white);
+      padding: 58px 26px;
+      border-radius: 36px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-box::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border: 24px solid rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+      left: -70px;
+      bottom: -70px;
+    }
+
+    .cta-box h2 {
+      position: relative;
+      z-index: 1;
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      position: relative;
+      z-index: 1;
+      max-width: 650px;
+      margin: 0 auto 24px;
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      font-weight: 900;
+      transition: 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      position: relative;
+      z-index: 1;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-light:hover {
+      background: var(--sky);
+      color: var(--white);
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: var(--navy);
+      color: var(--white);
+      padding-top: 44px;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      padding-bottom: 30px;
+    }
+
+    .footer-info h3 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+
+    .footer-info p {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 800;
+      transition: 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--sky);
+    }
+
+    .school-footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 12px;
+      background: #050e22;
+      text-align: center;
+    }
+
+    .school-footer img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+    }
+
+    .school-footer span {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.78);
+      font-weight: 700;
+    }
+
+    @media (max-width: 1050px) {
+      .standards-grid,
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .quality-grid,
+      .evaluation-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quality-text,
+      .evaluation-text {
+        text-align: center;
+      }
+
+      .feature-item {
+        text-align: right;
+      }
+    }
+
+    @media (max-width: 950px) {
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 88px;
+        right: 4%;
+        left: 4%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .nav-links.show {
+        display: flex;
+      }
+
+      .nav-links a {
+        width: 100%;
+        text-align: center;
+      }
+
+      .standards-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand h1 {
+        font-size: 21px;
+      }
+
+      .brand-logo {
+        width: 54px;
+        height: 54px;
+      }
+
+      .school-footer {
+        flex-direction: column;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="main-header">
+    <nav class="navbar container">
+      <a href="index.html" class="brand">
+        <img src="websitelogo.jpg" alt="Home Care Logo" class="brand-logo">
+        <div>
+          <h1>هوم كير</h1>
+          <span>Home Care</span>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="about.html">من نحن</a></li>
+        <li><a href="services.html">الخدمات</a></li>
+        <li><a href="request.html">طلب خدمة</a></li>
+        <li><a href="quality.html" class="active">الجودة</a></li>
+        <li><a href="contact.html">تواصل معنا</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="page-hero">
+      <div class="container page-hero-content">
+        <p class="section-badge">الجودة</p>
+        <h2>
+          معايير واضحة لضمان
+          <span>خدمة موثوقة</span>
+        </h2>
+        <p>
+          تهتم هوم كير بتقديم تجربة صيانة منظمة من خلال متابعة جودة الخدمة،
+          وضمان وضوح الطلب، والاهتمام براحة المستخدم داخل مدينة الرياض.
+        </p>
+      </div>
+    </section>
+
+    <section class="quality-section">
+      <div class="container quality-grid">
+
+        <div class="quality-box">
+          <img src="websitelogo.jpg" alt="Home Care Logo">
+          <h3>Home Care Quality</h3>
+          <p>
+            الجودة في هوم كير تعني خدمة واضحة، عامل موثوق، متابعة منظمة،
+            وتجربة استخدام تساعد العميل على طلب الصيانة بثقة.
+          </p>
+
+          <div class="quality-tags">
+            <span>موثوقية</span>
+            <span>تنظيم</span>
+            <span>سرعة</span>
+            <span>وضوح</span>
+          </div>
+        </div>
+
+        <div class="quality-text">
+          <p class="section-badge">ضمان الجودة</p>
+          <h3>
+            نركز على التفاصيل التي تصنع
+            <span>تجربة أفضل</span>
+          </h3>
+
+          <p>
+            تعتمد صفحة الجودة على توضيح الطريقة التي يتم بها التعامل مع خدمات الصيانة،
+            من لحظة اختيار الخدمة وحتى تأكيد الطلب ومتابعة مستوى الخدمة.
+          </p>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <span>✓</span>
+              <p>تحديد نوع الخدمة بدقة حسب مشكلة المستخدم.</p>
+            </div>
+
+            <div class="feature-item">
+              <span>✓</span>
+              <p>عرض الخدمات بطريقة واضحة لتقليل الأخطاء في الطلب.</p>
+            </div>
+
+            <div class="feature-item">
+              <span>✓</span>
+              <p>الاهتمام براحة العميل وسهولة استخدام الموقع.</p>
+            </div>
+
+            <div class="feature-item">
+              <span>✓</span>
+              <p>متابعة مستوى الخدمة وتحسين تجربة الصيانة المنزلية.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="standards-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-badge">معاييرنا</p>
+          <h2>معايير الجودة في هوم كير</h2>
+          <p>
+            تعتمد الخدمة على مجموعة من المعايير التي تجعل تجربة الصيانة أكثر ثقة وتنظيمًا.
+          </p>
+        </div>
+
+        <div class="standards-grid">
+
+          <article class="standard-card">
+            <div class="standard-icon">🛠️</div>
+            <h3>كفاءة الخدمة</h3>
+            <p>
+              الاهتمام بتقديم خدمات صيانة مناسبة لطبيعة المشكلة داخل المنزل.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <div class="standard-icon">✅</div>
+            <h3>اختيار موثوق</h3>
+            <p>
+              التركيز على فكرة ربط المستخدم بخدمة صيانة موثوقة ومنظمة.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <div class="standard-icon">⏱️</div>
+            <h3>سرعة الاستجابة</h3>
+            <p>
+              تسهيل خطوات طلب الخدمة حتى يصل المستخدم إلى الحل بسرعة.
+            </p>
+          </article>
+
+          <article class="standard-card">
+            <div class="standard-icon">⭐</div>
+            <h3>رضا العميل</h3>
+            <p>
+              الاهتمام بتجربة المستخدم وجعل عملية طلب الصيانة سهلة وواضحة.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="evaluation-section">
+      <div class="container evaluation-grid">
+
+        <div class="evaluation-text">
+          <p class="section-badge">تقييم الخدمة</p>
+          <h2>
+            طريقة تقييم تساعد على
+            <span>تحسين الأداء</span>
+          </h2>
+          <p>
+            يعتمد تقييم الخدمة على عناصر مهمة مثل وضوح التعامل، جودة التنفيذ،
+            الالتزام بالموعد، وسهولة التواصل. هذه العناصر تساعد في تطوير مستوى
+            الخدمة وتحقيق تجربة أفضل للمستخدم.
+          </p>
+
+          <div class="features-list">
+            <div class="feature-item">
+              <span>✓</span>
+              <p>تقييم جودة تنفيذ الخدمة بعد الانتهاء.</p>
+            </div>
+
+            <div class="feature-item">
+              <span>✓</span>
+              <p>متابعة مدى التزام الخدمة بالموعد المتفق عليه.</p>
+            </div>
+
+            <div class="feature-item">
+              <span>✓</span>
+              <p>تحسين تجربة المستخدم بناءً على الملاحظات.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="rating-card">
+          <h3>مؤشرات الجودة</h3>
+
+          <div class="rating-row">
+            <div class="rating-title">
+              <span>وضوح الخدمة</span>
+              <span>95%</span>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" style="width: 95%;"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <div class="rating-title">
+              <span>سهولة الطلب</span>
+              <span>90%</span>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" style="width: 90%;"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <div class="rating-title">
+              <span>تنظيم المعلومات</span>
+              <span>92%</span>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" style="width: 92%;"></div>
+            </div>
+          </div>
+
+          <div class="rating-row">
+            <div class="rating-title">
+              <span>رضا المستخدم</span>
+              <span>88%</span>
+            </div>
+            <div class="bar">
+              <div class="bar-fill" style="width: 88%;"></div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="process-section">
+      <div class="container">
+
+        <div class="section-heading">
+          <p class="section-badge">آلية المتابعة</p>
+          <h2>كيف نحافظ على جودة الخدمة؟</h2>
+          <p>
+            تعتمد الجودة على خطوات منظمة تساعد على تقليل الأخطاء وتحسين تجربة العميل.
+          </p>
+        </div>
+
+        <div class="process-grid">
+
+          <article class="process-card">
+            <div class="process-number">01</div>
+            <h3>فهم الطلب</h3>
+            <p>
+              يتم تحديد نوع المشكلة والخدمة المطلوبة من خلال بيانات المستخدم.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">02</div>
+            <h3>تنظيم التفاصيل</h3>
+            <p>
+              يتم ترتيب معلومات الطلب مثل الخدمة، الموقع، والوقت المناسب.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">03</div>
+            <h3>متابعة التنفيذ</h3>
+            <p>
+              يتم التركيز على جودة الخدمة والالتزام بتفاصيل الطلب.
+            </p>
+          </article>
+
+          <article class="process-card">
+            <div class="process-number">04</div>
+            <h3>تقييم التجربة</h3>
+            <p>
+              يتم الاعتماد على الملاحظات لتحسين الخدمة وتجربة المستخدم.
+            </p>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="container cta-box">
+        <h2>اطلب خدمة صيانة بثقة</h2>
+        <p>
+          اختر الخدمة المناسبة وسجّل تفاصيل المشكلة للحصول على تجربة صيانة منظمة وواضحة.
+        </p>
+        <a href="request.html" class="btn btn-light">طلب خدمة الآن</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+
+      <div class="footer-info">
+        <h3>هوم كير | Home Care</h3>
+        <p>
+          خدمات صيانة منزلية موثوقة داخل مدينة الرياض.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">من نحن</a>
+        <a href="services.html">الخدمات</a>
+        <a href="request.html">طلب خدمة</a>
+      </div>
+
+    </div>
+
+    <div class="school-footer">
+      <img src="schoollogo.jpg" alt="School Logo">
+      <span>مشروع تخرج - مدارس الأجيال الحديثة بنات</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const header = document.querySelector(".main-header");
+
+    menuToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("show");
+
+      if (navLinks.classList.contains("show")) {
+        menuToggle.textContent = "×";
+      } else {
+        menuToggle.textContent = "☰";
+      }
+    });
+
+    const links = document.querySelectorAll(".nav-links a");
+
+    links.forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 40) {
+        header.style.boxShadow = "0 8px 25px rgba(7, 20, 47, 0.08)";
+      } else {
+        header.style.boxShadow = "none";
+      }
+    });
+  </script>
+
+</body>
+</html>
